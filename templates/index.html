@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield Analyzer | Defensive Security Inspection Suite</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="layout-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-badge">CS</div>
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">CyberShield</div>
+          <div class="brand-sub" data-i18n="brandSub">Offline Security Suite</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navScanners">SCANNERS</div>
+        <nav class="sidebar-nav" role="tablist" aria-label="Scanner Modes">
+          <button type="button" class="nav-btn active" data-tab="url" role="tab" aria-selected="true">
+            <span class="nav-icon">&#128279;</span>
+            <span data-i18n="tabUrl">URL &amp; Phishing</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="payload" role="tab" aria-selected="false">
+            <span class="nav-icon">&#128737;</span>
+            <span data-i18n="tabPayload">Payload &amp; Injection</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="email" role="tab" aria-selected="false">
+            <span class="nav-icon">&#9993;</span>
+            <span data-i18n="tabEmail">Email Inspector</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="file" role="tab" aria-selected="false">
+            <span class="nav-icon">&#128196;</span>
+            <span data-i18n="tabFile">File &amp; Image Scan</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="batch" role="tab" aria-selected="false">
+            <span class="nav-icon">&#128203;</span>
+            <span data-i18n="tabBatch">Batch URL Scan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navWorkspace">WORKSPACE</div>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-btn" data-tab="history" role="tab" aria-selected="false">
+            <span class="nav-icon">&#128338;</span>
+            <span data-i18n="tabHistory">Scan History</span>
+            <span class="nav-count" id="history-count-badge">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="lang-switch-box">
+          <span class="lang-label" data-i18n="languageLabel">Language</span>
+          <div class="lang-toggle" role="group" aria-label="Language Selector">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+        <p class="sidebar-note" data-i18n="sidebarNote">
+          100% local static analysis. Files and URLs are never executed or sent externally.
+        </p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <span class="pill pill-safe" data-i18n="offlineBadge">100% Local Static Inspection — Offline Heuristic Mode</span>
+            <h1 data-i18n="heroTitle">CyberShield Defensive Security Analyzer</h1>
+            <p class="subtitle" data-i18n="heroSubtitle">
+              Inspect suspicious URLs, web attack payloads, email headers, and uploaded files or images safely in memory with detailed exportable security reports.
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="Platform Capabilities">
+            <div class="stat-card">
+              <span class="stat-value">0</span>
+              <span class="stat-label" data-i18n="statOutbound">External Requests</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">5</span>
+              <span class="stat-label" data-i18n="statModules">Inspection Modules</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">3</span>
+              <span class="stat-label" data-i18n="statExports">Export Formats</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div id="scanner-workspace">
+          <section class="panel scanner-panel">
+            <div class="section-header">
+              <div>
+                <span class="section-kicker" data-i18n="section1Kicker">SECTION 1 · INPUT &amp; INSPECTION</span>
+                <h2 class="section-title" id="active-scanner-title">URL &amp; Phishing Analyzer</h2>
+                <p class="section-desc" id="active-scanner-desc">
+                  Detect phishing lookalikes, IDN homograph spoofing, open redirects, and embedded attack patterns without opening the URL.
+                </p>
+              </div>
+            </div>
+
+            <div class="presets-bar" id="presets-bar">
+              <div class="presets-header">
+                <strong data-i18n="presetsHeading">Safe Test Samples (Click to run immediately):</strong>
+              </div>
+              <div class="presets-list" id="presets-list"></div>
+            </div>
+
+            <div class="tab-panels">
+              <form class="scan-form active" id="form-url" data-mode="url">
+                <label for="input-url" data-i18n="labelUrl">Target URL (never fetched or opened):</label>
+                <input
+                  id="input-url"
+                  type="text"
+                  dir="ltr"
+                  placeholder="https://example.com/login?next=..."
+                  autocomplete="off"
+                  required
+                >
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="btnScanUrl">Run URL Security Scan</button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-url" data-i18n="btnClear">Clear</button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-payload" data-mode="payload">
+                <label for="input-payload" data-i18n="labelPayload">Payload or Query Input (SQLi, XSS, Path Traversal, Command Injection, SSRF):</label>
+                <textarea
+                  id="input-payload"
+                  rows="4"
+                  dir="ltr"
+                  placeholder="Example: ' UNION SELECT username,password FROM users--"
+                  required
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="btnScanPayload">Analyze Payload</button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-payload" data-i18n="btnClear">Clear</button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-email" data-mode="email">
+                <label for="input-email" data-i18n="labelEmail">Email Headers &amp; Body (From / Reply-To / Authentication-Results):</label>
+                <textarea
+                  id="input-email"
+                  rows="6"
+                  dir="ltr"
+                  placeholder='From: "Support" &lt;alert@example.net&gt;&#10;Authentication-Results: mx; spf=fail; dmarc=fail'
+                  required
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="btnScanEmail">Inspect Email &amp; Links</button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-email" data-i18n="btnClear">Clear</button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-file" data-mode="file">
+                <label for="input-file" data-i18n="labelFile">Upload a File or Image (max 10 MB, analyzed safely in memory):</label>
+                <div class="drop-zone" id="file-drop-zone" tabindex="0" role="button" aria-label="Drop or select file">
+                  <input id="input-file" type="file" class="file-input-hidden">
+                  <div class="drop-zone-icon">&#128228;</div>
+                  <div class="drop-zone-title" data-i18n="dropTitle">Drag &amp; drop a file or image here, or click to browse</div>
+                  <div class="drop-zone-sub" data-i18n="dropSub">
+                    Supports PNG, JPG, GIF, WEBP, SVG, PDF, DOCX, ZIP, scripts, and binaries up to 10 MB.
+                  </div>
+                </div>
+
+                <div id="selected-file-card" class="selected-file-card hidden">
+                  <img id="safe-image-preview" class="safe-image-thumb hidden" alt="Safe raster preview">
+                  <div class="selected-file-meta">
+                    <strong id="selected-file-name" dir="ltr"></strong>
+                    <span id="selected-file-info" class="muted"></span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-scan-file" data-i18n="btnScanFile">Inspect File Security</button>
+                  <button type="button" class="btn btn-ghost" id="clear-file-btn" data-i18n="btnClear">Clear</button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-batch" data-mode="batch">
+                <label for="input-batch" data-i18n="labelBatch">URL List (one URL per line, max 50 URLs):</label>
+                <textarea
+                  id="input-batch"
+                  rows="5"
+                  dir="ltr"
+                  placeholder="https://github.com/advisories&#10;http://paypa1-verify.example/login&#10;https://shop.example/item?id=1' OR '1'='1"
+                  required
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="btnScanBatch">Scan URL Batch</button>
+                  <button type="button" class="btn btn-ghost" id="fill-batch-sample" data-i18n="btnFillBatch">Load Sample URLs</button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-batch" data-i18n="btnClear">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="error-banner" class="alert-error hidden" role="alert"></div>
+          </section>
+
+          <section class="panel report-panel" id="report-panel">
+            <div class="section-header">
+              <div>
+                <span class="section-kicker" data-i18n="section2Kicker">SECTION 2 · SECURITY REPORT</span>
+                <h2 class="section-title" data-i18n="reportSectionTitle">Analysis Results &amp; Recommendations</h2>
+              </div>
+            </div>
+
+            <div id="report-empty" class="empty-state">
+              <h3 data-i18n="emptyTitle">Ready for Inspection</h3>
+              <p data-i18n="emptyDesc">Choose a scanner from the sidebar or click any safe test sample above to view the full security report here.</p>
+            </div>
+
+            <div id="batch-summary" class="batch-summary hidden"></div>
+
+            <div id="report-content" class="hidden">
+              <div class="report-header">
+                <div>
+                  <span class="scan-id-tag" id="report-scan-id"></span>
+                  <h3 id="report-title" data-i18n="reportSubheading">Detailed Scan Breakdown</h3>
+                  <div class="target-preview" dir="ltr" id="report-target"></div>
+                </div>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-secondary" data-export="html" data-i18n="btnExportHtml">Export HTML</button>
+                  <button type="button" class="btn btn-secondary" data-export="markdown" data-i18n="btnExportMd">Export Markdown</button>
+                  <button type="button" class="btn btn-secondary" data-export="json" data-i18n="btnExportJson">Export JSON</button>
+                  <button type="button" class="btn btn-ghost" id="print-report-btn" data-i18n="btnPrint">Print</button>
+                </div>
+              </div>
+
+              <div class="score-banner" id="score-banner">
+                <div class="score-top">
+                  <div>
+                    <span class="score-number" id="report-score">0</span>
+                    <span class="score-max">/ 100</span>
+                    <span class="severity-badge" id="report-level-badge">Safe</span>
+                  </div>
+                  <div class="findings-count" id="report-findings-count">0 findings</div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="report-progress-fill"></div>
+                </div>
+                <p class="report-summary" id="report-summary"></p>
+              </div>
+
+              <div class="metadata-grid" id="report-metadata"></div>
+
+              <h3 class="section-heading" data-i18n="findingsHeading">Detected Findings &amp; Remediation</h3>
+              <div id="findings-list" class="findings-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel history-panel hidden" id="history-workspace">
+          <div class="section-header history-header">
+            <div>
+              <span class="section-kicker" data-i18n="sectionHistoryKicker">WORKSPACE · SESSION LOG</span>
+              <h2 class="section-title" data-i18n="historyTitle">Recent Scan History</h2>
+              <p class="section-desc" data-i18n="historyDesc">Review any scan executed in this session or reopen its detailed report.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="clear-history-btn" data-i18n="btnClearHistory">Clear History</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="muted" data-i18n="historyEmpty">No scans recorded in this session yet.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.INITIAL_PRESETS = {{ presets | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
